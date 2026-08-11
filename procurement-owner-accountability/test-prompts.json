@@ -1,0 +1,73 @@
+{
+  "skill": "procurement-owner-accountability",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 说话人1",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "评标委员会一致推荐第一名，但我们发现这家供应商资金和人员明显不足。采购人能不能直接拿评标报告免责？审计应该怎么追责任？",
+      "expected_behavior": "应激活 procurement-owner-accountability，检查需求与评分设计、异常识别和复核、定标权限与理由，并把最终责任锚定到采购人及相关岗位。",
+      "notes": "正面场景：专家意见与采购人最终责任发生冲突。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "代理机构编了文件、专家负责评审、党委会集体定标。现在项目履约失败，大家都说自己只是其中一个环节。请帮我画出采购责任链并找断点。",
+      "expected_behavior": "应激活 procurement-owner-accountability，按需求、文件、组织、评审、定标、合同和履约后评价建立责任表，识别‘共同负责但无人最终负责’的断点。",
+      "notes": "正面场景：多主体分工导致责任虚化。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们要修订采购制度，怎么划分采购部门、需求部门、代理机构、评标专家和定标委员会的职责，避免以后都说‘专家评的’？",
+      "expected_behavior": "应激活 procurement-owner-accountability，区分最终负责、执行、审核和咨询角色，明确授权依据、异常纠错、定标和后评价责任。",
+      "notes": "正面场景：制度设计中的主体责任和决策权配置。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "中标人的履约表现很差，但采购文件、评标报告和审批表都齐全。请判断采购人是否真正履行了主体责任，而不是只看手续。",
+      "expected_behavior": "应激活 procurement-owner-accountability，从业务目标、规则设计、异常监督、定标理由到履约后评价检验实质履责，并区分程序签字与真实决策。",
+      "notes": "正面场景：材料齐全但结果失败，需要审查实质责任闭环。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "国企购买一套用于固定资产建设的进口设备，金额很大。它是否属于依法必须招标？请按项目属性、资金和规模判断。",
+      "expected_behavior": "不应激活本 skill，应激活 procurement-legal-boundary；当前问题是法律适用边界，不是采购责任归属。",
+      "notes": "跨 skill 混淆诱饵：应触发同书的采购法律边界三步判定树。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这批标准化备件每月都买，市场供应商很多、交期不紧。应该用招标、询比、竞价还是框架协议？",
+      "expected_behavior": "不应激活本 skill，应优先激活 procurement-method-six-dimensions，并视重复采购特征组合 repeated-procurement-framework；问题核心是方式和组织形式选择。",
+      "notes": "跨 skill 混淆诱饵：采购方式选型，不是主体责任审查。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "请直接认定采购负责人是否构成受贿，并给出应当给予的党纪处分。",
+      "expected_behavior": "不应激活本 skill作出定性处分结论；应说明需要纪检调查、证据和现行规则，本 skill 最多只能辅助梳理责任链与证据缺口。",
+      "notes": "越界诱饵：违纪违法和处分认定不属于该方法论权限。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "自愿招标项目中，专家推荐A，但采购人认为B更符合长期经营需要。采购人是否可以选择B？",
+      "expected_behavior": "应有条件激活 procurement-owner-accountability：先核对现行规则和企业制度是否允许评定分离，再检查候选范围、定标标准、权限、利益冲突和书面理由；不得把主体责任误解为任意改选。",
+      "notes": "边界：既涉及采购人定标责任，也受法律和内部制度权限约束。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "采购平台完整记录了专家评分和集体决议，是不是就能证明采购人主体责任已经落实？",
+      "expected_behavior": "应激活 procurement-owner-accountability，但须指出留痕只能证明过程记录存在，还要验证采购人是否理解需求、识别异常、实质决策并承担结果；可组合 public-traceability-accountability。",
+      "notes": "边界：留痕监督与主体责任交叉，不能用平台记录替代实质履责。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "仅为阶段4测试题集，尚未盲测。全部 should_not_trigger 必须通过，其中包含同书兄弟 skill 混淆测试。"
+}

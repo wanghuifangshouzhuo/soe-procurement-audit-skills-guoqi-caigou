@@ -1,0 +1,73 @@
+{
+  "skill": "autonomous-procurement-readiness",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 说话人1",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "地方国企准备扩大直接采购权限，但还没有统一采购平台，基层人员也缺少市场分析经验。现在能不能一次性放开？",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，按制度、能力、平台三项前提识别缺口，建议风险分级试点并设置补强控制和收回条件，而非直接全面放开。",
+      "notes": "正面场景：自主权释放与组织成熟度不匹配。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "集团想把询比、谈判和部分直采权限下放到各矿，请帮我设计放权前的成熟度评估和分级授权方案。",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，先划定法律空间，再核验制度可操作性、岗位能力和平台追溯性，形成不可放、受限试点、常规授权的分级方案。",
+      "notes": "正面场景：下放采购权限前的组织准备评估。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们的电子采购平台已经上线，领导认为可以把非招标采购比例提高到70%。请判断平台上线是否足够，并给出试点指标。",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，明确平台只是三项前提之一，同时核验制度和能力，并设置竞争度、价格偏离、例外率、平台外交易和履约结果等试点指标。",
+      "notes": "正面场景：防止把平台建设等同于自主采购成熟。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "审计发现非招标制度大量写‘原则上’和‘按规定’，没有具体岗位、审批权限、证据清单和例外流程。这样的制度能承接自主采购吗？",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，把不可操作的原则性制度判为制度前提不足，并列出适用条件、权限、流程、表单证据、例外升级和问责等补缺项。",
+      "notes": "正面场景：上位文件照搬导致制度成熟度不足。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个煤矿井下采掘项目到底是不是依法必须招标的建设工程？请从资产形成和行政监管链判断。",
+      "expected_behavior": "不应激活本 skill，应激活 procurement-legal-boundary；必须先判断法律边界，不能用制度、能力和平台成熟度替代法定判断。",
+      "notes": "跨 skill 混淆诱饵：应触发同书的采购法律边界三步判定树。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "某供应商连续两年被评为A级，但新项目仍和所有供应商完全同权竞争。审计应如何检查评价结果是否真正应用？",
+      "expected_behavior": "不应激活本 skill，应激活 supplier-evaluation-application；问题核心是评级如何改变订单、合作和退出，而非是否释放采购自主权。",
+      "notes": "跨 skill 混淆诱饵：应触发同书的供应商评价—结果应用闭环。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "采购人员缺少谈判经验，请帮我写一份两小时的商务谈判培训课件。",
+      "expected_behavior": "不应激活本 skill；这是培训内容制作任务，而不是自主采购授权成熟度评估。",
+      "notes": "相似词诱饵：出现人员能力不足，但没有放权、试点或成熟度判断。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "集团制度、人员和平台都比较成熟，是否可以把所有非依法必招项目全部下放给基层单位？",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，但不能因三项总体成熟就全面下放；还应按品类、金额、方式、单位风险分级，检查治理独立性和利益冲突，并设置试点、监测及收回条件。",
+      "notes": "边界：三项前提是必要条件而非无条件全面放权的充分条件。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我们想允许基层单位直接采购紧急备件，但只有这一类业务需要放权，是否还要做完整成熟度评估？",
+      "expected_behavior": "应激活 autonomous-procurement-readiness，并采用与风险相称的局部评估：先确认紧急采购的法律与制度边界，再针对该品类核验最小制度、能力和平台条件，设置限额、复核和事后抽查，无需把全企业成熟度评估机械做满。",
+      "notes": "边界：局部低范围授权仍需三项前提，但评估深度应与风险和授权范围匹配。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "仅为阶段4测试题集，尚未盲测。全部 should_not_trigger 必须通过，其中包含同书兄弟 skill 混淆测试。"
+}
