@@ -1,0 +1,66 @@
+{
+  "skill": "supplier-rating-application-loop",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 说话人1",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "公司每年都把供应商评成A、B、C三级，但下次采购时所有供应商待遇完全一样。请审查这个评价制度是不是流于形式，并提出怎么落地。",
+      "expected_behavior": "应激活 supplier-rating-application-loop，先核验评级可靠性，再检查等级是否连接订单、合作、改进、限制和退出，并设计闭环。",
+      "notes": "正面场景：典型的供应商评价只评不用。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一个供应商连续两年A级，我们想让它在框架采购中多拿订单，但又怕被认为是照顾关系户。怎样设计才有依据、可复核？",
+      "expected_behavior": "应激活 supplier-rating-application-loop，验证评价证据与独立性，并设置制度化份额、期限、审批、申诉和复评控制。",
+      "notes": "正面场景：将优质评级转化为差异化订单，同时控制利益输送风险。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "某供应商多次延期且被评为C级，却连续三年仍然中选，也没有整改、限单或退出记录。内审应该沿着哪些证据查？",
+      "expected_behavior": "应激活 supplier-rating-application-loop，追踪评价证据、等级后果、订单记录、例外审批和复评，判断结果应用链是否断裂。",
+      "notes": "正面场景：低评级供应商持续交易且缺少应用措施。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "帮我建立一套供应商评价—应用—再评价流程，既要让好供应商获得长期合作，也要给一般供应商整改机会，并让高风险供应商有序退出。",
+      "expected_behavior": "应激活 supplier-rating-application-loop，输出可靠评价、分层后果、公平纠偏、执行嵌入和反馈复评的完整步骤。",
+      "notes": "正面场景：直接请求构建供应商评价结果应用闭环。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "各矿每月采购同类备件，但数量和到货时间不确定。我们想先入围多家供应商，再决定第二阶段按轮换还是竞价下单，请设计框架协议。",
+      "expected_behavior": "不应激活本 skill，应激活 repeat-procurement-framework-design；这是重复需求的两阶段框架设计，并非依据既有履约评价实施差异化。",
+      "notes": "跨 skill 混淆诱饵：应触发同书兄弟 Skill 重复采购的框架化重组。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "企业准备采购一次紧急抢修服务，需求不够清晰、市场只有四家潜在供应商。请判断适合招标、谈判还是询比。",
+      "expected_behavior": "不应激活本 skill，应激活 procurement-method-six-dimension-selection；问题是采购方式选择，没有供应商履约评价及结果应用。",
+      "notes": "跨 skill 混淆诱饵：应触发同书兄弟 Skill 采购方式六维选型。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "供应商年度评分显示甲公司A级、乙公司C级，但评分几乎全靠业务人员主观印象，没有验收、延期或投诉记录。能否立即把订单全部转给甲公司？",
+      "expected_behavior": "应激活本 skill 但在可靠性核验处判停；不得立即扩单或淘汰，须先补齐指标证据、评价独立性和申诉复核机制。",
+      "notes": "边界：有评级结果但证据不可靠，Skill 应阻止直接应用。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "依法必须公开招标的项目中，采购人想因为某供应商历史履约优秀就直接邀请它并排除其他合格供应商，这算评价结果应用吗？",
+      "expected_behavior": "应识别法律边界优先，不得用内部评级架空强制公开竞争；应转 procurement-legal-boundary-decision-tree，并仅在法律允许范围内研究评价如何作为后续管理输入。",
+      "notes": "边界：评价应用受到强制性采购规则约束，不能成为排他工具。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "全部 should_not_trigger 必须通过，且跨 Skill 诱饵不得误激活本 Skill。"
+}

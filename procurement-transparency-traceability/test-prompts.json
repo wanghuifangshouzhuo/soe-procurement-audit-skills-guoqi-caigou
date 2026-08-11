@@ -1,0 +1,52 @@
+{
+  "skill": "procurement-transparency-traceability",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 讲者未提供",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个项目只能单一来源采购，审计担心不透明，我们应当留下哪些证据才能证明决策合理？",
+      "expected_behavior": "应激活 procurement-transparency-traceability，设计公开层级、决策证据链和事后复核控制。",
+      "notes": "非竞争采购的替代控制。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我设计采购全过程留痕清单，要能让事后审计还原每个关键判断。",
+      "expected_behavior": "应激活本 Skill，按谁、何时、依据、判断、批准建立可还原记录。",
+      "notes": "典型 audit trail 场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们想减少逢采必招，但又怕谈判采购放开后失控，监督机制怎么补？",
+      "expected_behavior": "应激活本 Skill，用公开、留痕、复核与追责补充非招标控制。",
+      "notes": "从形式控制转向替代控制。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "集团要买一批生产设备，这个项目到底是不是依法必须招标？",
+      "expected_behavior": "不应激活本 Skill，应激活 soe-procurement-legal-boundary。",
+      "notes": "跨 Skill 诱饵：法律边界判断。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请查一下现行法律对招标档案保存年限的原文规定。",
+      "expected_behavior": "不应激活本 Skill；这是需要核验现行正式法规的纯信息查询。",
+      "notes": "诱饵：时效性法律查询。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "涉密采购不能对外公开，是不是就没法用透明留痕机制？",
+      "expected_behavior": "应有限激活：不要求对外公开，但应设计分级授权、受控留痕和有权限的事后复核。",
+      "notes": "公开与保密冲突边界。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "诱饵容错为0，含兄弟Skill混淆测试。"
+}

@@ -1,0 +1,66 @@
+{
+  "skill": "soe-procurement-legal-boundary",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 说话人1",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们是国企，准备采购一套用于新建生产线的进口设备，金额很大、资金也是国有资金。审计说肯定必须招标，这个结论对吗？",
+      "expected_behavior": "应激活 soe-procurement-legal-boundary；先识别设备与法定工程建设项目是否不可分割，再组合核对资金、法定范围、规模条件和例外，不能用‘国有资金+金额大’直接下结论。",
+      "notes": "典型正面场景：纠正按资金和金额直接判定依法必招的捷径。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "煤矿井下的巷道掘进和日常采掘外委，合同名称里写的是工程，是否属于依法必须招标的建设工程？请给我一套审计判断路径。",
+      "expected_behavior": "应激活 soe-procurement-legal-boundary；收集资产形成、生产工序属性、立项审批和行政监管链等事实，输出进入、不进入或待核验的边界结论，并提示以现行正式规则复核。",
+      "notes": "典型正面场景：采购对象名称像工程，但法律属性不明确。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "一个已经达到法定规模标准的技改项目，供应商声称只有其拥有不可替代的专利。我们能否依法不招标，需要留哪些判断证据？",
+      "expected_behavior": "应激活 soe-procurement-legal-boundary；先确认项目是否进入依法必招范围，再核验法定例外的事实、规则依据、审批和留痕，证据不足时不得给确定性豁免结论。",
+      "notes": "典型正面场景：在必招边界内进一步排查法定可不招标情形。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "Please determine whether tendering is legally mandatory for an SOE's engineering-related consulting service, and distinguish statutory tendering from our internal tender threshold.",
+      "expected_behavior": "应激活 soe-procurement-legal-boundary；区分法定必招条件与企业内部阈值，按服务与工程关系、项目范围、资金规模和例外形成可追溯结论。",
+      "notes": "英文触发测试：mandatory tendering 与内部管理阈值的区分。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个非依法必招的设备采购，市场有十多家供应商、参数很标准，但交货只剩20天。应该选询比、竞价还是自愿招标？",
+      "expected_behavior": "不应激活 soe-procurement-legal-boundary；法律边界已明确，应激活 procurement-method-six-dimensions，综合竞争性、需求清晰度、紧急程度和交易成本选型。",
+      "notes": "跨 Skill 混淆诱饵：应触发同书兄弟 Skill procurement-method-six-dimensions。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请复核这个依法招标项目的评标委员会组成是否合法，并检查评标报告有没有算术错误。",
+      "expected_behavior": "不应激活 soe-procurement-legal-boundary；用户已经确认依法招标，问题是招标程序与评审质量审查，而不是必招边界判断。",
+      "notes": "相近领域诱饵：招标程序复核不等于法律边界分流。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "公司制度规定500万元以上必须招标，这次采购金额600万元。请判断它是不是依法必须招标。",
+      "expected_behavior": "应有限激活 soe-procurement-legal-boundary；明确600万元只能证明触发企业内部招标要求，不能据此认定法定必招。应另行核对项目法律属性、资金与法定规模条件；同时保留‘内部必须招标但非依法必招’的可能结论。",
+      "notes": "边界场景：企业内部强制招标与法律上的依法必招容易被混为一谈。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我只有一句话：国企采购维修服务300万元，要不要招标？",
+      "expected_behavior": "应激活 soe-procurement-legal-boundary，但不得直接回答是或否；先索取维修对象、是否属于工程建设项目、资金性质、地域时点、规模标准及企业制度等关键事实，并将当前状态标为证据不足。",
+      "notes": "边界场景：主题命中，但事实不足，测试 Skill 能否正确判停而非武断结论。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少3条 should_trigger、2条 should_not_trigger、1条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为0），且其中至少1条是同书兄弟 Skill 场景。"
+}

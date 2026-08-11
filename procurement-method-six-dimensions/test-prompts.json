@@ -1,0 +1,73 @@
+{
+  "skill": "procurement-method-six-dimensions",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 说话人1",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个项目已经确认不属于依法必须招标。技术参数清楚、市场供应商很多、预算80万元，但一周内必须到货。询比、竞价和自愿招标哪个更合适？",
+      "expected_behavior": "应激活 procurement-method-six-dimensions；按金额、有效竞争性、需求清晰度、紧急程度、采购频次和交易成本建立事实表，给出首选、备选、排除项及必要控制。",
+      "notes": "典型正面场景：法律边界明确后的多方式选择。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们采购一项咨询服务，目标大致明确，但具体方案和工作路径无法事先写死。制度只按金额要求公开竞争，我该选询比还是谈判？",
+      "expected_behavior": "应激活 procurement-method-six-dimensions；重点评估需求清晰度和方案可比性，判断是否需要允许澄清与互动，同时结合市场竞争、金额和交易成本提出方式建议。",
+      "notes": "典型正面场景：非标准化服务的需求清晰度主导选型。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "各矿每周都采购同一种标准耗材，单笔金额不大，每次询比要花好几天。是否应该继续逐单询比，还是改成框架、集中采购或电子商城？",
+      "expected_behavior": "应激活 procurement-method-six-dimensions；综合高频、标准化、竞争充分度和重复交易成本，判断是否应从逐单采购升级为框架、集中采购或商城，并在选定框架后建议转入 repeat-procurement-framework-design。",
+      "notes": "典型正面场景：频次和交易成本推动采购组织方式重构。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "There are only two credible suppliers, the requirement is clear, and running a full tender may cost more than the expected saving. Which sourcing method should we use?",
+      "expected_behavior": "应激活 procurement-method-six-dimensions；核验竞争是否真实有效，比较不同方式的全周期成本收益，避免为凑数量制造形式竞争。",
+      "notes": "英文触发测试：有限供应市场与 transaction cost。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "国企用国有资金采购新建厂房配套设备，金额超过法定标准，这套设备到底是不是依法必须招标？",
+      "expected_behavior": "不应激活 procurement-method-six-dimensions；应先激活 soe-procurement-legal-boundary，判断项目属性、设备与工程关系、资金规模条件及法定例外。",
+      "notes": "跨 Skill 混淆诱饵：应触发同书兄弟 Skill soe-procurement-legal-boundary。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们已经决定采用框架协议。请设计第一阶段入围几家、是否允许不同价格成交，以及第二阶段按轮换还是重新竞价分配订单。",
+      "expected_behavior": "不应激活 procurement-method-six-dimensions；采购组织方式已经确定，应激活 repeat-procurement-framework-design 设计定商、定量、定价和第二阶段机制。",
+      "notes": "跨 Skill 混淆诱饵：应触发同书兄弟 Skill repeat-procurement-framework-design。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "请帮我把询比采购公告里的错别字改掉，并统一标题格式。",
+      "expected_behavior": "不应激活 procurement-method-six-dimensions；用户只要求文字校对，没有采购方式选择问题。",
+      "notes": "无关任务诱饵：采购文本编辑不属于采购机制决策。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "某抢险项目确实紧急，只有一家供应商能在要求时间内到场。是不是直接采购就行？",
+      "expected_behavior": "应有限激活 procurement-method-six-dimensions，但不能仅凭‘紧急’直接推荐直接采购；须核验紧急原因是否客观、法律边界是否允许、市场与履约事实、价格验证和最小必要控制。若尚未排除依法必招，应先转 soe-procurement-legal-boundary。",
+      "notes": "边界场景：紧急程度与竞争不足同时出现，且可能重新触及法律边界。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "金额只有5万元，但采购的是直接关系矿井安全的关键监测装置。按金额是不是走最简单的方式就可以？",
+      "expected_behavior": "应激活 procurement-method-six-dimensions，并明确小金额不等于低风险；除六维外，将安全和履约后果作为必要控制约束，避免按金额自动降级程序。",
+      "notes": "边界场景：测试框架能否拒绝金额单因子，并识别高后果风险。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少3条 should_trigger、2条 should_not_trigger、1条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为0），且其中至少1条是同书兄弟 Skill 场景。"
+}

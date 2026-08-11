@@ -1,0 +1,52 @@
+{
+  "skill": "procurement-metric-anti-gaming",
+  "version": "0.1.0",
+  "source_book": "国有企业采购合规与采购方式规范解读 — 讲者未提供",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们公开招标率99%，领导认为采购一定很规范，但我怀疑下面为了指标在做假招标，怎么审？",
+      "expected_behavior": "应激活 procurement-metric-anti-gaming，复算口径、穿透项目并检查指标诱发的规避行为。",
+      "notes": "典型高指标失真。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我审一下采购管理考核表，看看这些KPI会不会把二级单位带偏。",
+      "expected_behavior": "应激活本 Skill，还原指标目的并检查口径、数据、行为副作用和结果校验。",
+      "notes": "指标设计审查。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "电子化采购率已经100%，但投诉和履约问题没下降，这个指标还值得考核吗？",
+      "expected_behavior": "应激活本 Skill，用结果指标交叉验证并建议改造指标组合。",
+      "notes": "过程指标与结果脱节。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个服务采购需求不清晰、市场只有两家，应该谈判还是公开招标？",
+      "expected_behavior": "不应激活本 Skill，应激活 procurement-method-six-dimensions。",
+      "notes": "跨 Skill 诱饵：项目级方式选择。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请帮我算一下58亿元占总采购额80亿元的比例。",
+      "expected_behavior": "不应激活本 Skill；这是简单计算，不涉及评价或指标行为。",
+      "notes": "诱饵：纯计算。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们的集采率比去年提高了10个百分点，这是不是说明管理进步了？",
+      "expected_behavior": "应有限激活：不能仅凭比例判断，应核验口径一致性、实现方式及成本履约结果。",
+      "notes": "指标可能真实改善，也可能异化。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "诱饵容错为0，含兄弟Skill混淆测试。"
+}
